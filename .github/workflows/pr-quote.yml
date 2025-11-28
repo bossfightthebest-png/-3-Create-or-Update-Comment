@@ -1,7 +1,7 @@
 name: PR Quote Bot
 
 on:
-  pull_request:
+  pull_request_target:
     types: [opened]
 
 jobs:
@@ -25,6 +25,8 @@ jobs:
       - name: Post comment
         uses: peter-evans/create-or-update-comment@v5
         with:
+          token: ${{ secrets.BOT_TOKEN }}
+          repository: ${{ github.repository }}
           issue-number: ${{ github.event.pull_request.number }}
           body: |
             💬 **Random Dev Quote**
